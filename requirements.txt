@@ -1,0 +1,15 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+pillow>=10.3.0
+torch>=2.4.0
+torchvision>=0.19.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+ultralytics>=8.2.0
+efficientnet-pytorch>=0.7.1
+scikit-learn>=1.4.0
+pydantic>=2.8.0
+aiofiles>=23.2.0
+# tensorflow>=2.15.0  # Optional: Uncomment if needed (may not support Python 3.14)
+

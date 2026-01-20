@@ -1,0 +1,5 @@
+# Place your trained models here
+# - resnet_road_damage.pth
+# - efficientnet_road_damage.pth
+# - yolo_road_damage.pt
+

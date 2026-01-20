@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Damage Detection | AI-Powered Analysis</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span class="brand-text">RoadAI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Detect</a>
+                <a href="#" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <div class="content-container">
+            <!-- Left Sidebar (LinkedIn-style) -->
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <div class="card-header">
+                        <h3>Detection Models</h3>
+                    </div>
+                    <div class="model-info">
+                        <div class="model-badge active" data-model="resnet">
+                            <div class="badge-icon">🧠</div>
+                            <div class="badge-content">
+                                <div class="badge-title">ResNet</div>
+                                <div class="badge-subtitle">Classification</div>
+                            </div>
+                        </div>
+                        <div class="model-badge" data-model="efficientnet">
+                            <div class="badge-icon">⚡</div>
+                            <div class="badge-content">
+                                <div class="badge-title">EfficientNet</div>
+                                <div class="badge-subtitle">Optimized</div>
+                            </div>
+                        </div>
+                        <div class="model-badge" data-model="yolo">
+                            <div class="badge-icon">🎯</div>
+                            <div class="badge-content">
+                                <div class="badge-title">YOLO</div>
+                                <div class="badge-subtitle">Object Detection</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Feed -->
+            <main class="main-content">
+                <!-- Upload Card -->
+                <div class="feed-card upload-card">
+                    <div class="card-header">
+                        <h2>Upload Road Image</h2>
+                        <p class="card-subtitle">Analyze road conditions with AI-powered detection</p>
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <p class="upload-text">Click to upload or drag and drop</p>
+                                <p class="upload-hint">PNG, JPG, JPEG up to 10MB</p>
+                            </div>
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                        </div>
+
+                        <div class="model-select-wrapper">
+                            <label for="modelSelect" class="select-label">Detection Model</label>
+                            <select id="modelSelect" class="model-select">
+                                <option value="resnet">ResNet - Classification</option>
+                                <option value="efficientnet">EfficientNet - Optimized</option>
+                                <option value="yolo">YOLO - Object Detection</option>
+                            </select>
+                        </div>
+
+                        <button class="primary-button" id="predictBtn" disabled>
+                            <span class="button-text">Analyze Image</span>
+                            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Card -->
+                <div class="feed-card results-card" id="resultsSection" style="display: none;">
+                    <div class="card-header">
+                        <h2>Detection Results</h2>
+                        <div class="model-tag" id="modelTag"></div>
+                    </div>
+                    
+                    <div class="results-content">
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <img id="previewImage" alt="Road Image Analysis" class="result-image">
+                            </div>
+                        </div>
+
+                        <div class="predictions-container">
+                            <div id="predictionsContent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="feed-card loading-card" id="loading" style="display: none;">
+                    <div class="loading-content">
+                        <div class="linkedin-spinner"></div>
+                        <p class="loading-text">Analyzing image...</p>
+                        <p class="loading-subtext">This may take a few moments</p>
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div class="feed-card error-card" id="error" style="display: none;">
+                    <div class="error-content">
+                        <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <p id="errorMessage" class="error-text"></p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>Powered by ResNet, EfficientNet, and YOLO</p>
+            <p class="footer-subtitle">Advanced AI for Road Infrastructure Analysis</p>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
